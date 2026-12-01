@@ -7,7 +7,7 @@ on:
         description: 'Claude model to use'
         required: false
         type: string
-        default: 'claude-sonnet-4-5-20250929'
+        default: 'claude-sonnet-5-5'
       prompt:
         description: 'Custom review prompt for Claude'
         required: false
@@ -144,5 +144,5 @@ jobs:
           # track_progress: ${{ inputs.track_progress }}
           # DISABLED: See comment above in inputs section for details
           claude_args: |
-            --model ${{ inputs.model || 'claude-sonnet-4-5-20250929' }}
+            --model ${{ inputs.model || 'claude-sonnet-5-5' }}
             --allowed-tools "${{ steps.sanitize.outputs.allowed_tools != '' && steps.sanitize.outputs.allowed_tools || 'Read,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)' }}"
